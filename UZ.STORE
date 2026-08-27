@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UZ STORE — Home Goods, Catalogued</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2a2a1f;
+    --putty:#f2e6ad;
+    --putty-light:#fffce8;
+    --brick:#d9a300;
+    --brass:#f2c94c;
+    --sage:#b08d00;
+    --paper:#fffdf5;
+    --line: rgba(42,42,31,0.14);
+    --line-strong: rgba(42,42,31,0.32);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .display{font-family:'Playfair Display', serif; font-weight:800; text-transform:uppercase; letter-spacing:0.01em;}
+  .cond{font-family:'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:0.08em;}
+  .gold-text{
+    background:linear-gradient(115deg, #b3820a 0%, #f2c94c 30%, #fff3c4 50%, #f2c94c 70%, #b3820a 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{outline:3px solid var(--brick); outline-offset:3px;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ===== Top utility bar ===== */
+  .utility-bar{
+    background:var(--ink); color:var(--putty-light);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; letter-spacing:0.06em;
+    padding:7px 0;
+  }
+  .utility-bar .wrap{display:flex; justify-content:space-between; align-items:center;}
+  .utility-bar span{opacity:0.85;}
+
+  /* ===== Header ===== */
+  header{
+    background:var(--paper);
+    border-bottom:1px solid var(--line-strong);
+    position:sticky; top:0; z-index:50;
+    transition:box-shadow .25s ease;
+  }
+  header.scrolled{box-shadow:0 4px 18px rgba(42,42,31,0.08);}
+  .nav-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 0;
+  }
+  .logo{
+    font-family:'Playfair Display', serif; font-weight:800; font-style:italic;
+    font-size:27px; letter-spacing:0.01em;
+    display:flex; align-items:baseline; gap:8px;
+    text-decoration:none;
+  }
+  .logo img{display:block; height:48px; width:auto;}
+  .footer-logo img{height:64px;}
+  .logo .dot{color:var(--brick);}
+  nav.links{display:flex; gap:34px; font-family:'Barlow Condensed', sans-serif; font-weight:600; font-size:15px; letter-spacing:0.08em; text-transform:uppercase;}
+  nav.links a{text-decoration:none; position:relative; padding-bottom:4px;}
+  nav.links a::after{content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--brick); transform:scaleX(0); transform-origin:left; transition:transform .25s ease;}
+  nav.links a:hover::after{transform:scaleX(1);}
+  .nav-actions{display:flex; align-items:center; gap:18px; font-family:'IBM Plex Mono', monospace; font-size:13px;}
+  .cart-btn{
+    border:1.5px solid var(--ink); background:none; padding:8px 16px;
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:0.04em;
+    cursor:pointer; display:flex; align-items:center; gap:8px;
+  }
+  .cart-btn:hover{background:var(--ink); color:var(--paper);}
+  .menu-toggle{display:none; background:none; border:none; cursor:pointer;}
+  .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after{
+    content:""; display:block; width:24px; height:2px; background:var(--ink); position:relative; margin:5px 0;
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    border-bottom:1px solid var(--line-strong);
+    background:
+      repeating-linear-gradient(90deg, transparent, transparent 119px, var(--line) 119px, var(--line) 120px);
+  }
+  .hero-inner{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:0;
+    align-items:stretch;
+  }
+  .hero-copy{
+    padding:76px 40px 76px 0;
+    display:flex; flex-direction:column; justify-content:center;
+  }
+  .hero-eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:0.1em;
+    color:var(--brick); margin-bottom:22px; display:flex; align-items:center; gap:10px;
+  }
+  .hero-eyebrow::before{content:""; width:26px; height:1px; background:var(--brick); display:inline-block;}
+  .hero h1{
+    font-family:'Playfair Display', serif; font-weight:800;
+    font-size:clamp(40px, 6vw, 74px);
+    line-height:0.98;
+    letter-spacing:-0.01em;
+    margin-bottom:26px;
+  }
+  .hero h1 em{font-style:normal; color:var(--brick);}
+  .hero p{
+    font-size:17px; line-height:1.6; max-width:440px; color:#4a4a41; margin-bottom:34px;
+  }
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn-primary{
+    background:linear-gradient(180deg, #2f2e24, var(--ink));
+    color:var(--brass); border:1.5px solid var(--ink);
+    padding:15px 30px; font-family:'Barlow Condensed', sans-serif; font-weight:600;
+    letter-spacing:0.1em; text-transform:uppercase; font-size:15px;
+    text-decoration:none; cursor:pointer; transition:background .25s, color .25s, box-shadow .25s, transform .15s;
+    box-shadow:0 4px 14px rgba(42,42,31,0.2);
+  }
+  .btn-primary:hover{
+    background:linear-gradient(180deg, #f2c94c, #d9a300);
+    border-color:#d9a300; color:var(--ink);
+    box-shadow:0 8px 22px rgba(217,163,0,0.35); transform:translateY(-1px);
+  }
+  .btn-secondary{
+    background:none; color:var(--ink); border:1.5px solid var(--line-strong);
+    padding:15px 30px; font-family:'Barlow Condensed', sans-serif; font-weight:600;
+    letter-spacing:0.1em; text-transform:uppercase; font-size:15px;
+    text-decoration:none; cursor:pointer; transition:border-color .2s, transform .15s;
+  }
+  .btn-secondary:hover{border-color:var(--brick); color:var(--brick); transform:translateY(-1px);}
+
+  .hero-visual{
+    position:relative; background:var(--ink);
+    display:flex; align-items:flex-end; justify-content:center;
+    overflow:hidden; min-height:420px;
+  }
+  .hero-visual .grid-tag{
+    position:absolute; top:20px; left:20px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--putty);
+    letter-spacing:0.05em; opacity:0.7;
+  }
+  .hero-visual svg{width:78%; max-width:340px; margin-bottom:0;}
+
+  /* ===== Marquee strip ===== */
+  .marquee{
+    background:var(--brass); color:var(--ink); overflow:hidden; border-bottom:1px solid var(--line-strong);
+    padding:10px 0;
+  }
+  .marquee-track{
+    display:flex; gap:48px; white-space:nowrap; width:max-content;
+    animation:scroll 26s linear infinite;
+    font-family:'Barlow Condensed', sans-serif; font-weight:600; letter-spacing:0.1em; font-size:14px; text-transform:uppercase;
+  }
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ===== Section shared ===== */
+  section{padding:88px 0;}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:44px; border-bottom:1px solid var(--line-strong); padding-bottom:22px;
+    gap:24px; flex-wrap:wrap;
+  }
+  .section-head .tag{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--brick); letter-spacing:0.08em; margin-bottom:10px; display:block;}
+  .section-head h2{font-family:'Playfair Display', serif; font-weight:800; font-size:clamp(28px,4vw,42px); letter-spacing:-0.01em;}
+  .section-head p{font-size:14.5px; color:#5a5a4e; max-width:320px;}
+
+  /* ===== Aisle / category rail ===== */
+  .aisle-rail{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px;
+    background:var(--line-strong); border:1px solid var(--line-strong);
+  }
+  .aisle-card{
+    background:var(--paper); padding:34px 24px; position:relative; min-height:230px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    transition:background .2s ease, box-shadow .25s ease, transform .25s ease;
+  }
+  .aisle-card:hover{background:var(--putty-light); box-shadow:0 12px 28px rgba(42,42,31,0.12); transform:translateY(-2px); z-index:2;}
+  .aisle-num{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--brick);}
+  .aisle-card h3{font-family:'Playfair Display', serif; font-weight:800; font-size:22px; margin:18px 0 8px;}
+  .aisle-card p{font-size:13.5px; color:#5a5a4e; margin-bottom:16px;}
+  .aisle-card .swatch{display:flex; gap:6px;}
+  .aisle-card .swatch span{width:18px; height:18px; border:1px solid var(--line-strong);}
+
+  /* ===== Products ===== */
+  .product-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
+    background:var(--line-strong); border:1px solid var(--line-strong);
+  }
+  .product-card{background:var(--paper); display:flex; flex-direction:column; transition:box-shadow .25s ease, transform .25s ease; position:relative;}
+  .product-card:hover{box-shadow:0 14px 32px rgba(42,42,31,0.14); transform:translateY(-3px); z-index:2;}
+  .product-photo{
+    aspect-ratio:1/1; background:var(--putty-light); position:relative;
+    display:flex; align-items:center; justify-content:center; overflow:hidden;
+    border-bottom:1px solid var(--line-strong);
+  }
+  .product-photo svg{width:56%;}
+  .product-tag{
+    position:absolute; top:12px; left:12px; background:var(--ink); color:var(--paper);
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; padding:4px 9px; letter-spacing:0.05em;
+  }
+  .product-info{padding:20px 22px 24px; display:flex; flex-direction:column; gap:6px; flex:1;}
+  .product-sku{font-family:'IBM Plex Mono', monospace; font-size:11px; color:#8a8578;}
+  .product-info h4{font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:19px; letter-spacing:0.01em; text-transform:uppercase;}
+  .product-info .desc{font-size:13px; color:#5a5a4e; margin-bottom:8px; line-height:1.5;}
+  .product-bottom{display:flex; justify-content:space-between; align-items:center; margin-top:auto;}
+  .price{font-family:'IBM Plex Mono', monospace; font-size:16px; font-weight:500;}
+  .price-block{display:flex; flex-direction:column; gap:4px;}
+  .price-row{display:flex; align-items:center; gap:6px; font-family:'IBM Plex Mono', monospace;}
+  .price-label{font-size:10px; letter-spacing:0.05em; text-transform:uppercase; color:#8a8578; width:64px;}
+  .price-customer{font-size:14px; color:var(--ink);}
+  .price-member-row .price-label{color:var(--brick);}
+  .price-member-row .price-val{font-size:16px; font-weight:600; color:var(--brick);}
+  .add-btn{
+    background:none; border:1px solid var(--ink); font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; padding:8px 12px; cursor:pointer; transition:background .2s, color .2s;
+  }
+  .add-btn:hover{background:var(--brick); color:var(--paper); border-color:var(--brick);}
+
+  /* ===== Product options (three-dot) menu ===== */
+  .options-btn{
+    position:absolute; top:10px; right:10px; z-index:3;
+    width:30px; height:30px; border-radius:50%; border:none;
+    background:var(--paper); box-shadow:0 2px 8px rgba(42,42,31,0.18);
+    display:flex; align-items:center; justify-content:center; gap:2.5px;
+    cursor:pointer;
+  }
+  .options-btn span{width:3.5px; height:3.5px; border-radius:50%; background:var(--ink); display:block;}
+  .options-btn:hover{background:var(--brick);}
+  .options-btn:hover span{background:var(--paper);}
+  .options-menu{
+    position:absolute; top:44px; right:10px; z-index:4;
+    background:var(--paper); border:1px solid var(--line-strong);
+    box-shadow:0 10px 26px rgba(42,42,31,0.2);
+    min-width:150px; overflow:hidden;
+    opacity:0; pointer-events:none; transform:translateY(-6px);
+    transition:opacity .15s ease, transform .15s ease;
+  }
+  .options-menu.active{opacity:1; pointer-events:auto; transform:translateY(0);}
+  .options-menu button{
+    display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+    padding:11px 14px; background:none; border:none; cursor:pointer;
+    font-family:'Barlow Condensed', sans-serif; font-weight:600; font-size:14px;
+    letter-spacing:0.02em; text-transform:uppercase; color:var(--ink);
+    border-bottom:1px solid var(--line);
+  }
+  .options-menu button:last-child{border-bottom:none;}
+  .options-menu button:hover{background:var(--putty-light);}
+  .options-menu button svg{width:15px; height:15px; flex-shrink:0;}
+  .options-menu button.fav-active svg{fill:var(--brick); stroke:var(--brick);}
+
+  /* ===== Info modal ===== */
+  .info-modal{
+    position:fixed; top:50%; left:50%; transform:translate(-50%,-50%) scale(0.96);
+    background:var(--paper); z-index:110; width:400px; max-width:90vw;
+    border:1px solid var(--line-strong); box-shadow:0 20px 60px rgba(0,0,0,0.25);
+    opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease;
+  }
+  .info-modal.active{opacity:1; pointer-events:auto; transform:translate(-50%,-50%) scale(1);}
+  .info-modal-head{display:flex; justify-content:space-between; align-items:center; padding:20px 24px; border-bottom:1px solid var(--line-strong);}
+  .info-modal-head h3{font-family:'Playfair Display', serif; font-weight:800; font-size:19px;}
+  .info-modal-body{padding:22px 24px;}
+  .info-modal-body .info-sku{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:#8a8578; margin-bottom:10px;}
+  .info-modal-body .info-desc{font-size:14.5px; line-height:1.6; color:#4a4a41; margin-bottom:18px;}
+  .info-modal-body .info-price-row{display:flex; justify-content:space-between; padding:8px 0; border-top:1px solid var(--line); font-family:'IBM Plex Mono', monospace; font-size:13.5px;}
+
+  /* ===== Story / about band ===== */
+  .story-band{
+    background:var(--ink); color:var(--putty-light);
+  }
+  .story-inner{display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:center;}
+  .story-band .tag{color:var(--brass);}
+  .story-band h2{font-family:'Playfair Display', serif; font-weight:800; font-size:clamp(28px,4vw,40px); margin-bottom:22px; line-height:1.08;}
+  .story-band p{font-size:15.5px; line-height:1.7; color:#c9c4b3; margin-bottom:18px; max-width:480px;}
+  .stat-row{display:flex; gap:40px; margin-top:34px; flex-wrap:wrap;}
+  .stat-row div{border-top:2px solid var(--brass); padding-top:10px;}
+  .stat-row strong{display:block; font-family:'Playfair Display', serif; font-weight:800; font-size:30px;}
+  .stat-row span{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:#a8a290;}
+  .story-visual{
+    background:var(--putty); aspect-ratio:4/3; position:relative; overflow:hidden;
+  }
+  .story-visual svg{width:100%; height:100%;}
+
+  /* ===== Newsletter ===== */
+  .newsletter{
+    background:var(--brass); border-top:1px solid var(--line-strong); border-bottom:1px solid var(--line-strong);
+  }
+  .newsletter-inner{display:flex; justify-content:space-between; align-items:center; gap:30px; flex-wrap:wrap;}
+  .newsletter h3{font-family:'Playfair Display', serif; font-weight:800; font-size:26px; max-width:420px; line-height:1.15;}
+  .newsletter form{display:flex; gap:0; max-width:400px; width:100%; flex:1;}
+  .newsletter input{
+    flex:1; padding:15px 16px; border:1.5px solid var(--ink); border-right:none; background:var(--paper);
+    font-family:'IBM Plex Mono', monospace; font-size:13px;
+  }
+  .newsletter input:focus{outline:none;}
+  .newsletter button{
+    background:var(--ink); color:var(--paper); border:1.5px solid var(--ink); padding:0 24px;
+    font-family:'Barlow Condensed', sans-serif; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+    font-size:14px; cursor:pointer;
+  }
+  .newsletter button:hover{background:var(--brick); border-color:var(--brick);}
+
+  /* ===== Cart drawer & checkout modal ===== */
+  .overlay{
+    position:fixed; inset:0; background:rgba(34,35,30,0.5); z-index:90;
+    opacity:0; pointer-events:none; transition:opacity .25s ease;
+  }
+  .overlay.active{opacity:1; pointer-events:auto;}
+  .cart-drawer{
+    position:fixed; top:0; right:0; height:100%; width:380px; max-width:92vw;
+    background:var(--paper); z-index:100; box-shadow:-8px 0 24px rgba(0,0,0,0.15);
+    transform:translateX(100%); transition:transform .3s ease;
+    display:flex; flex-direction:column;
+  }
+  .cart-drawer.active{transform:translateX(0);}
+  .cart-head{display:flex; justify-content:space-between; align-items:center; padding:22px 24px; border-bottom:1px solid var(--line-strong);}
+  .cart-head h3{font-family:'Playfair Display', serif; font-weight:800; font-size:20px;}
+  .cart-close{background:none; border:none; font-size:26px; cursor:pointer; line-height:1; color:var(--ink);}
+  .cart-items{flex:1; overflow-y:auto; padding:18px 24px;}
+  .cart-empty{font-family:'IBM Plex Mono', monospace; font-size:13px; color:#8a8578; padding:30px 0; text-align:center;}
+  .cart-item{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:14px 0; border-bottom:1px solid var(--line);}
+  .cart-item-name{font-family:'Barlow Condensed', sans-serif; font-weight:600; font-size:15px; text-transform:uppercase; letter-spacing:0.02em;}
+  .cart-item-meta{font-family:'IBM Plex Mono', monospace; font-size:12px; color:#8a8578; margin-top:4px;}
+  .cart-item-qty{display:flex; align-items:center; gap:8px; margin-top:8px;}
+  .qty-btn{width:24px; height:24px; border:1px solid var(--line-strong); background:var(--paper); cursor:pointer; font-family:'IBM Plex Mono', monospace; font-size:13px;}
+  .cart-item-remove{background:none; border:none; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--brick); cursor:pointer; text-decoration:underline; margin-top:2px;}
+  .cart-item-price{font-family:'IBM Plex Mono', monospace; font-size:14px; white-space:nowrap;}
+  .cart-foot{padding:20px 24px; border-top:1px solid var(--line-strong);}
+  .cart-total-row{display:flex; justify-content:space-between; font-family:'IBM Plex Mono', monospace; font-size:15px; margin-bottom:16px;}
+  .cart-total-row strong{font-family:'Playfair Display', serif; font-weight:800; font-size:18px;}
+  .checkout-btn{
+    width:100%; background:var(--ink); color:var(--paper); border:1.5px solid var(--ink);
+    padding:15px; font-family:'Barlow Condensed', sans-serif; font-weight:600; letter-spacing:0.08em;
+    text-transform:uppercase; font-size:15px; cursor:pointer;
+  }
+  .checkout-btn:hover{background:var(--brick); border-color:var(--brick);}
+  .checkout-btn:disabled{opacity:0.4; cursor:not-allowed;}
+
+  .checkout-modal{
+    position:fixed; top:50%; left:50%; transform:translate(-50%,-50%) scale(0.96);
+    background:var(--paper); z-index:110; width:440px; max-width:92vw; max-height:88vh; overflow-y:auto;
+    border:1px solid var(--line-strong); box-shadow:0 20px 60px rgba(0,0,0,0.25);
+    opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease;
+  }
+  .checkout-modal.active{opacity:1; pointer-events:auto; transform:translate(-50%,-50%) scale(1);}
+  .checkout-head{display:flex; justify-content:space-between; align-items:center; padding:22px 26px; border-bottom:1px solid var(--line-strong);}
+  .checkout-head h3{font-family:'Playfair Display', serif; font-weight:800; font-size:19px;}
+  .checkout-body{padding:22px 26px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:#5a5a4e; margin-bottom:6px;}
+  .field input, .field textarea{
+    width:100%; padding:12px 14px; border:1.5px solid var(--line-strong); background:var(--paper);
+    font-family:'Inter', sans-serif; font-size:14px;
+  }
+  .field input:focus, .field textarea:focus{outline:none; border-color:var(--brick);}
+  .field textarea{resize:vertical; min-height:64px;}
+  .checkout-summary{background:var(--putty-light); padding:14px 16px; font-family:'IBM Plex Mono', monospace; font-size:12.5px; margin-bottom:18px; max-height:140px; overflow-y:auto;}
+  .checkout-summary div{display:flex; justify-content:space-between; padding:3px 0;}
+  .wa-note{font-size:12px; color:#5a5a4e; margin-top:12px; line-height:1.5;}
+  /* ===== Trust badges ===== */
+  .trust-strip{
+    background:var(--putty-light); border-bottom:1px solid var(--line-strong);
+    padding:26px 0;
+  }
+  .trust-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:0;
+  }
+  .trust-item{
+    display:flex; align-items:center; gap:12px; padding:0 20px;
+    border-right:1px solid var(--line);
+  }
+  .trust-item:last-child{border-right:none;}
+  .trust-item svg{width:28px; height:28px; flex-shrink:0; color:var(--brick);}
+  .trust-item strong{display:block; font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:14.5px; text-transform:uppercase; letter-spacing:0.03em;}
+  .trust-item span{display:block; font-size:12px; color:#6a6552; margin-top:2px;}
+
+  /* ===== Star rating ===== */
+  .stars{display:flex; align-items:center; gap:5px; margin-bottom:4px;}
+  .stars .star-icons{display:flex; gap:1px;}
+  .stars svg{width:12px; height:12px; fill:var(--brick);}
+  .stars .rating-count{font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:#8a8578;}
+  .music-btn{
+    position:fixed; bottom:24px; right:24px; z-index:80;
+    width:52px; height:52px; border-radius:50%;
+    background:var(--brick); color:var(--paper); border:none;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,0.4);
+    transition:transform .2s ease;
+  }
+  .music-btn:hover{transform:scale(1.07);}
+  .music-btn .bars{display:flex; align-items:flex-end; gap:2.5px; height:16px;}
+  .music-btn .bars span{
+    width:3px; background:var(--paper); display:block; border-radius:1px;
+    animation:musicbar 0.9s ease-in-out infinite;
+  }
+  .music-btn .bars span:nth-child(1){animation-delay:0s;}
+  .music-btn .bars span:nth-child(2){animation-delay:.15s;}
+  .music-btn .bars span:nth-child(3){animation-delay:.3s;}
+  .music-btn.paused .bars span{animation-play-state:paused; height:4px;}
+  @keyframes musicbar{
+    0%,100%{height:4px;}
+    50%{height:16px;}
+  }
+
+  footer{padding:60px 0 30px;}
+  .footer-top{display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:40px; padding-bottom:44px; border-bottom:1px solid var(--line);}
+  .footer-brand .logo{margin-bottom:14px;}
+  .footer-brand p{font-size:13.5px; color:#5a5a4e; max-width:260px; line-height:1.6;}
+  .footer-col h5{font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:0.08em; color:var(--brick); margin-bottom:16px; text-transform:uppercase;}
+  .footer-col a{display:block; font-size:14px; color:var(--ink); text-decoration:none; margin-bottom:10px; opacity:0.85;}
+  .footer-col a:hover{opacity:1; text-decoration:underline;}
+  .footer-bottom{display:flex; justify-content:space-between; padding-top:24px; font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:#8a8578; flex-wrap:wrap; gap:10px;}
+
+  /* ===== Responsive ===== */
+  @media (max-width:900px){
+    nav.links{display:none;}
+    .menu-toggle{display:block;}
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-copy{padding:52px 0 40px;}
+    .hero-visual{min-height:280px;}
+    .aisle-rail{grid-template-columns:repeat(2,1fr);}
+    .product-grid{grid-template-columns:repeat(2,1fr);}
+    .story-inner{grid-template-columns:1fr; gap:32px;}
+    .footer-top{grid-template-columns:1fr 1fr; gap:32px;}
+    .trust-grid{grid-template-columns:repeat(2,1fr); row-gap:18px;}
+    .trust-item{border-right:none;}
+  }
+  @media (max-width:560px){
+    .aisle-rail{grid-template-columns:1fr;}
+    .product-grid{grid-template-columns:1fr;}
+    .footer-top{grid-template-columns:1fr;}
+    .newsletter-inner{flex-direction:column; align-items:flex-start;}
+    .section-head{flex-direction:column; align-items:flex-start;}
+    .trust-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="utility-bar">
+  <div class="wrap">
+    <span>FREE DELIVERY ON ORDERS OVER RS. 5,000</span>
+    <span>CATALOGUE NO. 026 — AUTUMN STOCK</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav-row">
+    <a href="#" class="logo"><img src="logo.png" alt="UZ Store logo"></a>
+    <nav class="links">
+      <a href="#aisles">Aisles</a>
+      <a href="#shop">Shop</a>
+      <a href="#story">Story</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="cart-btn" id="cartToggleBtn" aria-label="View cart">
+        CART <span id="cartCount">(0)</span>
+      </button>
+      <button class="menu-toggle" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" style="padding:0;">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <span class="hero-eyebrow">EST. UZ STORE — PREMIUM HOME ESSENTIALS</span>
+      <h1>Fit out<br>every <span class="gold-text">room</span><br>on one list.</h1>
+      <p>UZ Store stocks the everyday hardware of a good home — kitchen, living, and bedroom — sold plainly, priced honestly, and shipped fast.</p>
+      <div class="hero-ctas">
+        <a href="#shop" class="btn-primary">Browse the Catalogue</a>
+        <a href="#aisles" class="btn-secondary">Shop by Room</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <span class="grid-tag mono">FIG. 01 / PANTRY SET</span>
+      <svg viewBox="0 0 300 300" fill="none">
+        <rect x="40" y="110" width="220" height="150" fill="#F5E6A8"/>
+        <rect x="40" y="110" width="220" height="10" fill="#FFD23F"/>
+        <circle cx="90" cy="70" r="40" fill="#E8A800"/>
+        <rect x="82" y="30" width="16" height="30" fill="#FFD23F"/>
+        <rect x="150" y="150" width="60" height="80" fill="#FFF9E0"/>
+        <rect x="150" y="150" width="60" height="10" fill="#1A1A17"/>
+        <circle cx="200" cy="200" r="26" fill="#8A6D00"/>
+        <rect x="60" y="180" width="60" height="60" fill="#1A1A17" opacity="0.08"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>★ KITCHEN</span><span>★ LIVING</span><span>★ BEDROOM</span><span>★ SCHOOL</span><span>★ STORAGE</span><span>★ LIGHTING</span>
+    <span>★ KITCHEN</span><span>★ LIVING</span><span>★ BEDROOM</span><span>★ SCHOOL</span><span>★ STORAGE</span><span>★ LIGHTING</span>
+  </div>
+</div>
+
+<div class="trust-strip">
+  <div class="wrap trust-grid">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3.4 8.4-7 10-3.6-1.6-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><strong>100% Genuine</strong><span>Verified quality on every item</span></div>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="10" width="18" height="10" rx="1.5"/><path d="M7 10V7a5 5 0 0110 0v3" stroke-linecap="round"/></svg>
+      <div><strong>Secure Payment</strong><span>Cash on delivery, no risk</span></div>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="6" width="14" height="11" rx="1.2"/><path d="M15 10h4l3 3v4h-7z" stroke-linejoin="round"/><circle cx="6" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg>
+      <div><strong>Fast Delivery</strong><span>Dispatched within 48 hours</span></div>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7" stroke-linecap="round"/><path d="M3 4v5h5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><strong>Easy Returns</strong><span>7-day hassle-free exchange</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="newsletter" style="padding:26px 0;">
+  <div class="wrap newsletter-inner">
+    <h3 style="font-size:20px;">UZ Member — Rs. 999/year. Flat 30% off every single item.</h3>
+    <a href="#shop" class="btn-primary" style="text-decoration:none;">Become a Member</a>
+  </div>
+</section>
+
+<section id="aisles">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="tag mono">01 — SHOP BY ROOM</span>
+        <h2>The Aisles</h2>
+      </div>
+      <p>Every category, same honest pricing. Pick a room and we'll take it from there.</p>
+    </div>
+    <div class="aisle-rail">
+      <div class="aisle-card">
+        <span class="aisle-num mono">A1</span>
+        <div>
+          <h3>Kitchen</h3>
+          <p>Cookware, storage jars, prep tools.</p>
+        </div>
+        <div class="swatch"><span style="background:#E8A800"></span><span style="background:#FFD23F"></span><span style="background:#F5E6A8"></span></div>
+      </div>
+      <div class="aisle-card">
+        <span class="aisle-num mono">A2</span>
+        <div>
+          <h3>Living</h3>
+          <p>Throws, trays, shelf styling.</p>
+        </div>
+        <div class="swatch"><span style="background:#8A6D00"></span><span style="background:#1A1A17"></span><span style="background:#F5E6A8"></span></div>
+      </div>
+      <div class="aisle-card">
+        <span class="aisle-num mono">A3</span>
+        <div>
+          <h3>Bedroom</h3>
+          <p>Linens, lamps, quiet storage.</p>
+        </div>
+        <div class="swatch"><span style="background:#FFD23F"></span><span style="background:#FFF9E0"></span><span style="background:#E8A800"></span></div>
+      </div>
+      <div class="aisle-card">
+        <span class="aisle-num mono">A4</span>
+        <div>
+          <h3>School</h3>
+          <p>Bags, stationery, desk organisers.</p>
+        </div>
+        <div class="swatch"><span style="background:#E8A800"></span><span style="background:#1A1A17"></span><span style="background:#F5E6A8"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shop" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="tag mono">02 — THIS WEEK'S STOCK</span>
+        <h2>Featured Items</h2>
+      </div>
+      <p>New arrivals and restocks, pulled fresh from the warehouse floor.</p>
+    </div>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <div class="product-photo"><button class="options-btn" aria-label="More options" data-menu-toggle><span></span><span></span><span></span></button><div class="options-menu"><button data-action="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg>Buy</button><button data-action="favourite"><svg class="fav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 10-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>Favourite</button><button data-action="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6" stroke-linecap="round"/><circle cx="12" cy="7.5" r="0.9" fill="currentColor" stroke="none"/></svg>Info</button></div>
+          <span class="product-tag mono">NEW</span>
+          <svg viewBox="0 0 200 200"><rect x="50" y="60" width="100" height="110" fill="#E8A800"/><rect x="50" y="60" width="100" height="14" fill="#1A1A17" opacity="0.15"/><circle cx="100" cy="130" r="18" fill="#FFF9E0"/></svg>
+        </div>
+        <div class="product-info">
+          <span class="product-sku mono">SKU 1042-K</span>
+          <div class="stars"><span class="star-icons"><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg></span><span class="rating-count">4.8 (142)</span></div>
+          <h4>Clay Storage Jar, Set of 3</h4>
+          <p class="desc">Glazed stoneware for flour, sugar, and grains.</p>
+          <div class="product-bottom">
+            <div class="price-block">
+              <div class="price-row"><span class="price-label">Customer</span><span class="price-val price-customer">Rs. 2,500</span></div>
+              <div class="price-row price-member-row"><span class="price-label">Member</span><span class="price-val">Rs. 1,750</span></div>
+            </div>
+            <button class="add-btn" data-name="Clay Storage Jar, Set of 3" data-price="2500" data-sku="SKU 1042-K">ADD +</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-photo"><button class="options-btn" aria-label="More options" data-menu-toggle><span></span><span></span><span></span></button><div class="options-menu"><button data-action="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg>Buy</button><button data-action="favourite"><svg class="fav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 10-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>Favourite</button><button data-action="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6" stroke-linecap="round"/><circle cx="12" cy="7.5" r="0.9" fill="currentColor" stroke="none"/></svg>Info</button></div>
+          <svg viewBox="0 0 200 200"><rect x="40" y="90" width="120" height="14" fill="#FFD23F"/><rect x="40" y="104" width="120" height="66" fill="#F5E6A8"/><rect x="90" y="40" width="20" height="50" fill="#1A1A17"/></svg>
+        </div>
+        <div class="product-info">
+          <span class="product-sku mono">SKU 2108-L</span>
+          <div class="stars"><span class="star-icons"><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg></span><span class="rating-count">4.9 (87)</span></div>
+          <h4>Brass Task Lamp</h4>
+          <p class="desc">Adjustable arm, warm 2700K bulb included.</p>
+          <div class="product-bottom">
+            <div class="price-block">
+              <div class="price-row"><span class="price-label">Customer</span><span class="price-val price-customer">Rs. 4,200</span></div>
+              <div class="price-row price-member-row"><span class="price-label">Member</span><span class="price-val">Rs. 2,940</span></div>
+            </div>
+            <button class="add-btn" data-name="Brass Task Lamp" data-price="4200" data-sku="SKU 2108-L">ADD +</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-photo"><button class="options-btn" aria-label="More options" data-menu-toggle><span></span><span></span><span></span></button><div class="options-menu"><button data-action="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg>Buy</button><button data-action="favourite"><svg class="fav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 10-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>Favourite</button><button data-action="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6" stroke-linecap="round"/><circle cx="12" cy="7.5" r="0.9" fill="currentColor" stroke="none"/></svg>Info</button></div>
+          <svg viewBox="0 0 200 200"><rect x="55" y="70" width="90" height="90" fill="#FFF9E0" stroke="#1A1A17" stroke-width="2"/><line x1="55" y1="100" x2="145" y2="100" stroke="#1A1A17" stroke-width="2"/><line x1="55" y1="130" x2="145" y2="130" stroke="#1A1A17" stroke-width="2"/></svg>
+        </div>
+        <div class="product-info">
+          <span class="product-sku mono">SKU 4021-S</span>
+          <div class="stars"><span class="star-icons"><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg></span><span class="rating-count">4.7 (203)</span></div>
+          <h4>Stackable Shelf Bin</h4>
+          <p class="desc">Modular storage for pantry or linen closet.</p>
+          <div class="product-bottom">
+            <div class="price-block">
+              <div class="price-row"><span class="price-label">Customer</span><span class="price-val price-customer">Rs. 750</span></div>
+              <div class="price-row price-member-row"><span class="price-label">Member</span><span class="price-val">Rs. 525</span></div>
+            </div>
+            <button class="add-btn" data-name="Stackable Shelf Bin" data-price="750" data-sku="SKU 4021-S">ADD +</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-photo"><button class="options-btn" aria-label="More options" data-menu-toggle><span></span><span></span><span></span></button><div class="options-menu"><button data-action="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg>Buy</button><button data-action="favourite"><svg class="fav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 10-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>Favourite</button><button data-action="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6" stroke-linecap="round"/><circle cx="12" cy="7.5" r="0.9" fill="currentColor" stroke="none"/></svg>Info</button></div>
+          <svg viewBox="0 0 200 200"><ellipse cx="100" cy="130" rx="55" ry="18" fill="#1A1A17" opacity="0.1"/><rect x="70" y="60" width="60" height="70" rx="4" fill="#E8A800"/></svg>
+        </div>
+        <div class="product-info">
+          <span class="product-sku mono">SKU 1187-K</span>
+          <div class="stars"><span class="star-icons"><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg></span><span class="rating-count">5.0 (56)</span></div>
+          <h4>Cast Iron Skillet, 10"</h4>
+          <p class="desc">Pre-seasoned, oven safe to 500°F.</p>
+          <div class="product-bottom">
+            <div class="price-block">
+              <div class="price-row"><span class="price-label">Customer</span><span class="price-val price-customer">Rs. 3,200</span></div>
+              <div class="price-row price-member-row"><span class="price-label">Member</span><span class="price-val">Rs. 2,240</span></div>
+            </div>
+            <button class="add-btn" data-name="Cast Iron Skillet, 10"" data-price="3200" data-sku="SKU 1187-K">ADD +</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-photo"><button class="options-btn" aria-label="More options" data-menu-toggle><span></span><span></span><span></span></button><div class="options-menu"><button data-action="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg>Buy</button><button data-action="favourite"><svg class="fav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 10-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>Favourite</button><button data-action="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6" stroke-linecap="round"/><circle cx="12" cy="7.5" r="0.9" fill="currentColor" stroke="none"/></svg>Info</button></div>
+          <span class="product-tag mono">NEW</span>
+          <svg viewBox="0 0 200 200"><rect x="60" y="80" width="80" height="60" fill="#FFD23F"/><rect x="60" y="80" width="80" height="10" fill="#1A1A17" opacity="0.15"/></svg>
+        </div>
+        <div class="product-info">
+          <span class="product-sku mono">SKU 5502-D</span>
+          <div class="stars"><span class="star-icons"><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg></span><span class="rating-count">4.6 (118)</span></div>
+          <h4>Woven Storage Basket</h4>
+          <p class="desc">Handwoven seagrass, two sizes nest together.</p>
+          <div class="product-bottom">
+            <div class="price-block">
+              <div class="price-row"><span class="price-label">Customer</span><span class="price-val price-customer">Rs. 2,100</span></div>
+              <div class="price-row price-member-row"><span class="price-label">Member</span><span class="price-val">Rs. 1,470</span></div>
+            </div>
+            <button class="add-btn" data-name="Woven Storage Basket" data-price="2100" data-sku="SKU 5502-D">ADD +</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-photo"><button class="options-btn" aria-label="More options" data-menu-toggle><span></span><span></span><span></span></button><div class="options-menu"><button data-action="buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg>Buy</button><button data-action="favourite"><svg class="fav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 10-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>Favourite</button><button data-action="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6" stroke-linecap="round"/><circle cx="12" cy="7.5" r="0.9" fill="currentColor" stroke="none"/></svg>Info</button></div>
+          <span class="product-tag mono">NEW</span>
+          <svg viewBox="0 0 200 200"><rect x="55" y="60" width="90" height="110" fill="#E8A800"/><rect x="55" y="60" width="90" height="16" fill="#1A1A17" opacity="0.15"/><rect x="75" y="95" width="50" height="40" fill="#FFF9E0"/></svg>
+        </div>
+        <div class="product-info">
+          <span class="product-sku mono">SKU 6011-S</span>
+          <div class="stars"><span class="star-icons"><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg></span><span class="rating-count">4.8 (34)</span></div>
+          <h4>Desk Organiser Set</h4>
+          <p class="desc">Pen holder, tray, and file rack for study desks.</p>
+          <div class="product-bottom">
+            <div class="price-block">
+              <div class="price-row"><span class="price-label">Customer</span><span class="price-val price-customer">Rs. 1,350</span></div>
+              <div class="price-row price-member-row"><span class="price-label">Member</span><span class="price-val">Rs. 945</span></div>
+            </div>
+            <button class="add-btn" data-name="Desk Organiser Set" data-price="1350" data-sku="SKU 6011-S">ADD +</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="story" class="story-band">
+  <div class="wrap story-inner">
+    <div>
+      <span class="tag mono">03 — WHY UZ STORE</span>
+      <h2>Stocked like a hardware store. Styled like a home.</h2>
+      <p>We started UZ Store because good household basics were either overpriced design pieces or flimsy bazaar finds. There wasn't much in between. So we built a catalogue of the useful stuff — well made, plainly priced, and easy to reorder when it wears out.</p>
+      <p>Every item on this site ships from our own warehouse stock, so what you see listed is what's actually on the shelf.</p>
+      <div class="stat-row">
+        <div><strong>1,200+</strong><span>ITEMS IN CATALOGUE</span></div>
+        <div><strong>48 HR</strong><span>DISPATCH TIME</span></div>
+        <div><strong>4</strong><span>ROOMS COVERED</span></div>
+      </div>
+    </div>
+    <div class="story-visual">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+        <rect width="400" height="300" fill="#F5E6A8"/>
+        <rect x="0" y="220" width="400" height="80" fill="#1A1A17" opacity="0.08"/>
+        <rect x="40" y="120" width="90" height="100" fill="#E8A800"/>
+        <rect x="150" y="90" width="70" height="130" fill="#FFD23F"/>
+        <rect x="240" y="150" width="110" height="70" fill="#8A6D00"/>
+        <circle cx="85" cy="90" r="28" fill="#1A1A17"/>
+        <rect x="255" y="110" width="70" height="30" fill="#FFF9E0"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="wrap newsletter-inner">
+    <h3>Get restock alerts before the aisle empties out.</h3>
+    <form onsubmit="event.preventDefault(); this.reset(); alert('Thanks — you\'re on the list.');">
+      <input type="email" placeholder="you@email.com" required aria-label="Email address">
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo footer-logo"><img src="logo.png" alt="UZ Store logo"></div>
+        <p>Home goods, catalogued and shipped from our warehouse in Lahore. Everyday hardware for a well-run house.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <a href="#aisles">Kitchen</a>
+        <a href="#aisles">Living</a>
+        <a href="#aisles">Bedroom</a>
+        <a href="#aisles">School</a>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <a href="#">Track an Order</a>
+        <a href="#">Returns</a>
+        <a href="#">Shipping Info</a>
+        <a href="#">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="https://wa.me/923290567966" target="_blank" rel="noopener">WhatsApp: 0329 0567966</a>
+        <a href="tel:+923026917966">Call: 0302 6917966</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=86%2F6.R%2C+Sahiwal" target="_blank" rel="noopener">86/6.R, Sahiwal — View on Map</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 UZ STORE. ALL RIGHTS RESERVED.</span>
+      <span>CATALOGUE NO. 026</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart drawer -->
+<div class="overlay" id="overlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>Your Cart</h3>
+    <button class="cart-close" id="cartCloseBtn" aria-label="Close cart">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="cart-empty">Your cart is empty.</p>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-total-row">
+      <span>Total</span>
+      <strong id="cartTotal">Rs. 0</strong>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>Checkout via WhatsApp</button>
+  </div>
+</div>
+
+<!-- Checkout modal -->
+<!-- Product info modal -->
+<div class="info-modal" id="infoModal">
+  <div class="info-modal-head">
+    <h3 id="infoModalTitle">Product</h3>
+    <button class="cart-close" id="infoModalCloseBtn" aria-label="Close">&times;</button>
+  </div>
+  <div class="info-modal-body">
+    <div class="info-sku" id="infoModalSku"></div>
+    <p class="info-desc" id="infoModalDesc"></p>
+    <div class="info-price-row"><span>Customer Price</span><span id="infoModalCustomerPrice"></span></div>
+    <div class="info-price-row"><span>Member Price</span><span id="infoModalMemberPrice"></span></div>
+  </div>
+</div>
+
+<div class="checkout-modal" id="checkoutModal">
+  <div class="checkout-head">
+    <h3>Confirm Your Order</h3>
+    <button class="cart-close" id="checkoutCloseBtn" aria-label="Close">&times;</button>
+  </div>
+  <div class="checkout-body">
+    <div class="checkout-summary" id="checkoutSummary"></div>
+    <form id="checkoutForm">
+      <div class="field">
+        <label for="custName">Full Name</label>
+        <input type="text" id="custName" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="custPhone">Phone Number</label>
+        <input type="tel" id="custPhone" required autocomplete="tel" placeholder="03XX XXXXXXX">
+      </div>
+      <div class="field">
+        <label for="custEmail">Email (optional)</label>
+        <input type="email" id="custEmail" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="custAddress">Delivery Address</label>
+        <textarea id="custAddress" required autocomplete="street-address"></textarea>
+      </div>
+      <button type="submit" class="checkout-btn">Send Order on WhatsApp</button>
+      <p class="wa-note">Tapping this opens WhatsApp with your order and details pre-filled — just hit send and UZ Store will confirm your order.</p>
+    </form>
+  </div>
+</div>
+
+<!-- Background music -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="bg-music.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn paused" id="musicToggleBtn" aria-label="Play background music">
+  <span class="bars"><span></span><span></span><span></span></span>
+</button>
+
+<script>
+(function(){
+  const header = document.querySelector('header');
+  function onScroll(){
+    if(window.scrollY > 8){ header.classList.add('scrolled'); }
+    else{ header.classList.remove('scrolled'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+})();
+</script>
+
+<script>
+(function(){
+  const favourites = new Set();
+
+  function closeAllMenus(except){
+    document.querySelectorAll('.options-menu.active').forEach(function(m){
+      if(m !== except) m.classList.remove('active');
+    });
+  }
+
+  document.querySelectorAll('[data-menu-toggle]').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      const menu = btn.nextElementSibling;
+      const isActive = menu.classList.contains('active');
+      closeAllMenus();
+      if(!isActive) menu.classList.add('active');
+    });
+  });
+
+  document.addEventListener('click', function(){ closeAllMenus(); });
+
+  function getCardData(card){
+    const addBtn = card.querySelector('.add-btn');
+    return {
+      name: addBtn.dataset.name,
+      price: addBtn.dataset.price,
+      sku: addBtn.dataset.sku,
+      desc: card.querySelector('.desc') ? card.querySelector('.desc').textContent : '',
+      customerPrice: card.querySelector('.price-customer') ? card.querySelector('.price-customer').textContent : '',
+      memberPrice: card.querySelector('.price-member-row .price-val') ? card.querySelector('.price-member-row .price-val').textContent : ''
+    };
+  }
+
+  document.querySelectorAll('.options-menu button').forEach(function(actionBtn){
+    actionBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      const card = actionBtn.closest('.product-card');
+      const data = getCardData(card);
+      const action = actionBtn.dataset.action;
+
+      if(action === 'buy'){
+        card.querySelector('.add-btn').click();
+      } else if(action === 'favourite'){
+        if(favourites.has(data.sku)){
+          favourites.delete(data.sku);
+          actionBtn.classList.remove('fav-active');
+        } else {
+          favourites.add(data.sku);
+          actionBtn.classList.add('fav-active');
+        }
+      } else if(action === 'info'){
+        document.getElementById('infoModalTitle').textContent = data.name;
+        document.getElementById('infoModalSku').textContent = data.sku;
+        document.getElementById('infoModalDesc').textContent = data.desc;
+        document.getElementById('infoModalCustomerPrice').textContent = data.customerPrice;
+        document.getElementById('infoModalMemberPrice').textContent = data.memberPrice;
+        document.getElementById('infoModal').classList.add('active');
+        document.getElementById('overlay').classList.add('active');
+      }
+      closeAllMenus();
+    });
+  });
+
+  document.getElementById('infoModalCloseBtn').addEventListener('click', function(){
+    document.getElementById('infoModal').classList.remove('active');
+    document.getElementById('overlay').classList.remove('active');
+  });
+  document.getElementById('overlay').addEventListener('click', function(){
+    document.getElementById('infoModal').classList.remove('active');
+  });
+})();
+</script>
+
+<script>
+(function(){
+  const audio = document.getElementById('bgMusic');
+  const btn = document.getElementById('musicToggleBtn');
+
+  function setPlayingUI(){
+    btn.classList.remove('paused');
+    btn.setAttribute('aria-label', 'Pause background music');
+  }
+  function setPausedUI(){
+    btn.classList.add('paused');
+    btn.setAttribute('aria-label', 'Play background music');
+  }
+
+  // Trick: start muted (all browsers allow this), then unmute right after —
+  // this lets music begin automatically without waiting for a tap in most browsers.
+  audio.muted = true;
+  audio.play().then(function(){
+    setTimeout(function(){
+      audio.muted = false;
+      setPlayingUI();
+    }, 250);
+  }).catch(function(){
+    // Even muted autoplay was blocked — fall back to starting on first tap.
+  });
+
+  btn.addEventListener('click', function(){
+    if(audio.paused){
+      audio.muted = false;
+      audio.play();
+      setPlayingUI();
+    } else {
+      audio.pause();
+      setPausedUI();
+    }
+  });
+
+  // Fallback: if autoplay was blocked entirely, start on the user's first tap/click anywhere
+  function firstInteraction(){
+    if(audio.paused){
+      audio.muted = false;
+      audio.play();
+      setPlayingUI();
+    } else if(audio.muted){
+      audio.muted = false;
+      setPlayingUI();
+    }
+    document.removeEventListener('click', firstInteraction);
+    document.removeEventListener('touchstart', firstInteraction);
+  }
+  document.addEventListener('click', firstInteraction);
+  document.addEventListener('touchstart', firstInteraction);
+})();
+</script>
+
+<script>
+(function(){
+  const STORE_WHATSAPP = "923290567966"; // store owner's WhatsApp
+  let cart = []; // { name, price, sku, qty }
+
+  const cartDrawer = document.getElementById('cartDrawer');
+  const overlay = document.getElementById('overlay');
+  const cartItemsEl = document.getElementById('cartItems');
+  const cartTotalEl = document.getElementById('cartTotal');
+  const cartCountEl = document.getElementById('cartCount');
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  const checkoutModal = document.getElementById('checkoutModal');
+  const checkoutSummary = document.getElementById('checkoutSummary');
+  const checkoutForm = document.getElementById('checkoutForm');
+
+  function fmt(n){ return "Rs. " + n.toLocaleString('en-PK'); }
+
+  function openCart(){ cartDrawer.classList.add('active'); overlay.classList.add('active'); }
+  function closeCart(){ cartDrawer.classList.remove('active'); overlay.classList.remove('active'); }
+  function openCheckout(){
+    renderSummary();
+    checkoutModal.classList.add('active'); overlay.classList.add('active');
+  }
+  function closeCheckout(){ checkoutModal.classList.remove('active'); overlay.classList.remove('active'); }
+
+  document.getElementById('cartToggleBtn').addEventListener('click', openCart);
+  document.getElementById('cartCloseBtn').addEventListener('click', closeCart);
+  document.getElementById('checkoutCloseBtn').addEventListener('click', closeCheckout);
+  overlay.addEventListener('click', function(){ closeCart(); closeCheckout(); });
+
+  document.querySelectorAll('.add-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const name = btn.dataset.name;
+      const price = parseInt(btn.dataset.price, 10);
+      const sku = btn.dataset.sku;
+      const existing = cart.find(function(i){ return i.sku === sku; });
+      if(existing){ existing.qty += 1; } else { cart.push({ name: name, price: price, sku: sku, qty: 1 }); }
+      renderCart();
+      openCart();
+    });
+  });
+
+  function renderCart(){
+    if(cart.length === 0){
+      cartItemsEl.innerHTML = '<p class="cart-empty">Your cart is empty.</p>';
+      checkoutBtn.disabled = true;
+      cartTotalEl.textContent = fmt(0);
+      cartCountEl.textContent = '(0)';
+      return;
+    }
+    let html = '';
+    let total = 0;
+    let count = 0;
+    cart.forEach(function(item, idx){
+      const lineTotal = item.price * item.qty;
+      total += lineTotal;
+      count += item.qty;
+      html += '<div class="cart-item">' +
+        '<div>' +
+          '<div class="cart-item-name">' + item.name + '</div>' +
+          '<div class="cart-item-meta">SKU ' + item.sku + ' &middot; ' + fmt(item.price) + ' each</div>' +
+          '<div class="cart-item-qty">' +
+            '<button class="qty-btn" data-action="dec" data-idx="' + idx + '">&minus;</button>' +
+            '<span class="mono">' + item.qty + '</span>' +
+            '<button class="qty-btn" data-action="inc" data-idx="' + idx + '">+</button>' +
+          '</div>' +
+          '<button class="cart-item-remove" data-action="remove" data-idx="' + idx + '">Remove</button>' +
+        '</div>' +
+        '<div class="cart-item-price">' + fmt(lineTotal) + '</div>' +
+      '</div>';
+    });
+    cartItemsEl.innerHTML = html;
+    cartTotalEl.textContent = fmt(total);
+    cartCountEl.textContent = '(' + count + ')';
+    checkoutBtn.disabled = false;
+
+    cartItemsEl.querySelectorAll('[data-action]').forEach(function(el){
+      el.addEventListener('click', function(){
+        const idx = parseInt(el.dataset.idx, 10);
+        const action = el.dataset.action;
+        if(action === 'inc'){ cart[idx].qty += 1; }
+        else if(action === 'dec'){ cart[idx].qty -= 1; if(cart[idx].qty <= 0){ cart.splice(idx,1); } }
+        else if(action === 'remove'){ cart.splice(idx,1); }
+        renderCart();
+      });
+    });
+  }
+
+  function renderSummary(){
+    let html = '';
+    let total = 0;
+    cart.forEach(function(item){
+      const lineTotal = item.price * item.qty;
+      total += lineTotal;
+      html += '<div><span>' + item.name + ' &times;' + item.qty + '</span><span>' + fmt(lineTotal) + '</span></div>';
+    });
+    html += '<div style="border-top:1px solid var(--line-strong); margin-top:8px; padding-top:8px; font-weight:600;"><span>Total</span><span>' + fmt(total) + '</span></div>';
+    checkoutSummary.innerHTML = html;
+  }
+
+  checkoutBtn.addEventListener('click', function(){
+    if(cart.length === 0) return;
+    closeCart();
+    openCheckout();
+  });
+
+  checkoutForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const email = document.getElementById('custEmail').value.trim();
+    const address = document.getElementById('custAddress').value.trim();
+
+    let total = 0;
+    let itemLines = cart.map(function(item){
+      const lineTotal = item.price * item.qty;
+      total += lineTotal;
+      return '- ' + item.name + ' (SKU ' + item.sku + ') x' + item.qty + ' = ' + fmt(lineTotal);
+    }).join('%0A');
+
+    let message = 'NEW ORDER — UZ STORE%0A%0A' +
+      'ITEMS:%0A' + itemLines + '%0A%0A' +
+      'TOTAL: ' + fmt(total) + '%0A%0A' +
+      'CUSTOMER DETAILS:%0A' +
+      'Name: ' + encodeURIComponent(name) + '%0A' +
+      'Phone: ' + encodeURIComponent(phone) + '%0A' +
+      (email ? 'Email: ' + encodeURIComponent(email) + '%0A' : '') +
+      'Address: ' + encodeURIComponent(address);
+
+    const waUrl = 'https://wa.me/' + STORE_WHATSAPP + '?text=' + message;
+    window.open(waUrl, '_blank');
+
+    cart = [];
+    renderCart();
+    closeCheckout();
+    checkoutForm.reset();
+  });
+})();
+</script>
+
+</body>
+</html>
